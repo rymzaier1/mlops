@@ -110,3 +110,13 @@ Vérifier les résultats réels et le diff avant de commiter. Pour conserver 2.0
 
 Après les essais, fermer le tunnel avec Ctrl+C. Si le namespace churn est réservé à ce TP, le supprimer avec `kubectl delete namespace churn`, puis arrêter Minikube avec `minikube stop`.
 
+
+## Validation complémentaire
+
+Les tests locaux se lancent avec `python -m pytest test_ci.py test_k8s.py -q` après installation de requirements-dev.txt. Ils vérifient l’API et la cohérence des manifestes.
+
+Pour exécuter les essais Kubernetes depuis le terminal de VS Code, démarrer Docker Desktop, installer Minikube et vérifier que `docker info` répond. Puis lancer `python essais_tp7.py` depuis TP1. Le script crée un profil Minikube dédié tp7-churn, construit les images et exécute les étapes de déploiement, mise à jour, retour arrière, mise à l’échelle et pannes simulées. Il refuse de réutiliser un profil existant. La création du profil modifie le contexte kubectl courant. Les étiquettes Docker churn-api:1.0 et 2.0 sont utilisées par ces essais.
+
+Le script laisse le profil disponible pour inspection. Pour l’arrêter après les essais, lancer `python essais_tp7.py --cleanup`. Cette commande conserve le profil et ses données. Le transfert local vers le Service utilise un seul Pod par session, ce qui limite la vérification de la répartition de charge. Pour cette partie, utiliser l’adresse de `minikube service churn-api -p tp7-churn -n churn --url` et consulter les journaux des Pods.
+
+Le script d’essais a été vérifié syntaxiquement. Son exécution complète nécessite un moteur Docker accessible et reste à valider sur le poste.
